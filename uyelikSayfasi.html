@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Çorum Gym | Üye Paneli</title>
+    <link rel="stylesheet" href="uyelikSayfasi.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">ÇORUM <span>GYM</span></div>
+            <ul class="nav-links">
+                <li><a href="#özet">Özet</a></li>
+                <li><a href="#antrenman">Antrenman</a></li>
+                <li><a href="#beslenme">Beslenme</a></li>
+                <li><a href="#randevu">Randevu</a></li>
+                <li><a href="#profil">Profil</a></li>
+            </ul>
+            <div class="auth-buttons">
+                <a href="anasayfa2.html" class="login-btn">Ana Sayfa</a>
+                <a href="girişSayfası.html" class="register-btn">Çıkış Yap</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="dashboard-page">
+        <section class="page-hero">
+            <div class="hero-copy">
+                <p class="sub-title">Üye Paneli</p>
+                <h1>Hoş geldin <span id="dashboardName">Üye</span></h1>
+                <p>Bugününü planlayabilir, antrenmanın takibini yapabilir ve üyelik bilgilendirmelerini tek sayfada görebilirsin.</p>
+            </div>
+            <div class="hero-actions">
+                <a href="#antrenman">Bugünün Programı</a>
+                <a href="#beslenme">Beslenme Takibi</a>
+            </div>
+        </section>
+
+        <div class="dashboard-layout">
+            <aside class="dashboard-sidebar">
+                <h3>Hızlı Geçiş</h3>
+                <nav>
+                    <ul>
+                        <li><a class="active" href="#özet">Özet Paneli</a></li>
+                        <li><a href="#antrenman">Antrenman Programım</a></li>
+                        <li><a href="#beslenme">Beslenme & Takip</a></li>
+                        <li><a href="#randevu">Randevu Sistemi</a></li>
+                        <li><a href="#profil">Profil & Ayarlar</a></li>
+                    </ul>
+                </nav>
+                <div class="sidebar-meta">
+                    <p>Üyelik ayrıcalıkların ve fitness hedeflerin burada öncelikli. Hemen akışa dönmek için sol menüyü kullanabilirsin.</p>
+                </div>
+            </aside>
+
+            <section class="dashboard-main">
+                <div id="özet" class="summary-grid">
+                    <article class="glass-card">
+                        <h4>Üyelik Durumu</h4>
+                        <p>Üyeliğin bitmesine <strong>28 gün</strong> kaldı.</p>
+                        <div class="progress-label">
+                            <span>29/30 Gün</span>
+                            <span>%93</span>
+                        </div>
+                        <div class="progress-bar"><span style="width: 93%;"></span></div>
+                    </article>
+                    <article class="glass-card">
+                        <h4>Son Antrenman</h4>
+                        <p>En son <strong>2 gün önce</strong> spor yaptın.</p>
+                        <p>Son seans: <strong>Kardiyo + Core</strong></p>
+                    </article>
+                    <article class="glass-card">
+                        <h4>Kalan QR / Giriş Hakkı</h4>
+                        <p>Bugün için kalan turnike hakkın <strong>2</strong>.</p>
+                        <p>Haftalık kullanım limitine yaklaştın, antrenmanlarını dengeli planla.</p>
+                    </article>
+                </div>
+
+                <article id="antrenman" class="glass-card workout-card">
+                    <div class="card-heading">
+                        <div>
+                            <h3>Bugünkü Antrenmanım</h3>
+                            <small>Bugün: Göğüs & Biceps</small>
+                        </div>
+                        <small>7 hareket</small>
+                    </div>
+                    <ul class="plan-list">
+                        <li class="plan-item">
+                            <h5>Bench Press</h5>
+                            <span>4 set x 10 tekrar</span>
+                            <div class="exercise-meta">
+                                <input type="text" placeholder="Ağırlık (kg)">
+                                <input type="text" placeholder="Not ekle">
+                            </div>
+                        </li>
+                        <li class="plan-item">
+                            <h5>Dumbbell Fly</h5>
+                            <span>3 set x 12 tekrar</span>
+                            <div class="exercise-meta">
+                                <input type="text" placeholder="Ağırlık (kg)">
+                                <input type="text" placeholder="Not ekle">
+                            </div>
+                        </li>
+                        <li class="plan-item">
+                            <h5>Biceps Curl</h5>
+                            <span>4 set x 10 tekrar</span>
+                            <div class="exercise-meta">
+                                <input type="text" placeholder="Ağırlık (kg)">
+                                <input type="text" placeholder="Not ekle">
+                            </div>
+                        </li>
+                    </ul>
+                </article>
+
+                <article id="beslenme" class="glass-card nutrition-card">
+                    <div class="card-heading">
+                        <div>
+                            <h3>Beslenme ve Takip</h3>
+                            <small>Günlük makro hedeflerin ve diyet planın.</small>
+                        </div>
+                    </div>
+                    <div class="nutrition-grid">
+                        <div class="glass-card">
+                            <h4>Diyet Listesi</h4>
+                            <p>Öğle: Tavuk salata, akşam: ızgara balık ve sebze.</p>
+                            <p><strong>PDF indir:</strong> <a href="#">Beslenme Planı</a></p>
+                        </div>
+                        <div class="glass-card">
+                            <h4>Kalori Takibi</h4>
+                            <ul class="nutrition-list">
+                                <li><strong>Protein</strong><span>180 g</span></li>
+                                <li><strong>Karbonhidrat</strong><span>240 g</span></li>
+                                <li><strong>Yağ</strong><span>70 g</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="metric-row">
+                        <div class="metric-box">
+                            <h5>Kilo</h5>
+                            <p>78 kg</p>
+                        </div>
+                        <div class="metric-box">
+                            <h5>Yağ Oranı</h5>
+                            <p>%16.2</p>
+                        </div>
+                        <div class="metric-box">
+                            <h5>Kas Kütlesi</h5>
+                            <p>42 kg</p>
+                        </div>
+                    </div>
+                </article>
+
+                <article id="randevu" class="glass-card schedule-card">
+                    <div class="card-heading">
+                        <div>
+                            <h3>Randevu ve Eğitmen Sistemi</h3>
+                            <small>PT veya grup dersleri planla.</small>
+                        </div>
+                    </div>
+                    <div class="metric-row">
+                        <div class="metric-box">
+                            <h5>Özel Ders</h5>
+                            <p>Salı 18:00 - Bülent Hoca</p>
+                        </div>
+                        <div class="metric-box">
+                            <h5>Grup Dersleri</h5>
+                            <p>Yoga için rezervasyon yapabilirsin.</p>
+                        </div>
+                    </div>
+                </article>
+
+                <article id="profil" class="glass-card profile-card">
+                    <div class="card-heading">
+                        <div>
+                            <h3>Profil ve Ayarlar</h3>
+                            <small>Üye kartın ve ödeme geçmişin.</small>
+                        </div>
+                    </div>
+                    <div class="qr-placeholder">
+                        Dijital Üye Kartın
+                    </div>
+                    <div class="metric-row">
+                        <div class="metric-box">
+                            <h5>Ödeme Geçmişi</h5>
+                            <p>Son fatura: 450 TL</p>
+                        </div>
+                        <div class="metric-box">
+                            <h5>Üyelik Yenileme</h5>
+                            <p>16 Mayıs 2026'da yenile.</p>
+                        </div>
+                    </div>
+                </article>
+            </section>
+
+            <aside class="dashboard-right">
+                <div class="small-card">
+                    <h4>Haftalık Devam Durumu</h4>
+                    <ul class="attendance-list">
+                        <li><span>Pazartesi</span><strong>Katıldı</strong></li>
+                        <li><span>Salı</span><strong>Katılmadı</strong></li>
+                        <li><span>Çarşamba</span><strong>Katıldı</strong></li>
+                        <li><span>Perşembe</span><strong>Katıldı</strong></li>
+                    </ul>
+                </div>
+                <div class="small-card">
+                    <h4>Vücut Ölçüleri</h4>
+                    <div class="weight-graph">
+                        <span>Grafik alanı - kilo ve yağ değişimi burada gösterilebilir.</span>
+                    </div>
+                </div>
+                <div class="small-card">
+                    <h4>Hızlı Notlar</h4>
+                    <p>Spor öncesi ılık su içmeyi, antrenman sonrası esnemeyi unutma.</p>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <script>
+        const storedName = localStorage.getItem('dashboardName') || 'Üye';
+        const nameLabel = document.getElementById('dashboardName');
+        if (nameLabel) {
+            const niceName = storedName.charAt(0).toUpperCase() + storedName.slice(1);
+            nameLabel.textContent = niceName;
+        }
+    </script>
+</body>
+</html>

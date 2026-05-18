@@ -1,0 +1,230 @@
+/* Temel Ayarlar: tüm öğeler için varsayılan margin/padding sıfırlama ve box-sizing ayarı */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Sayfanın genel gövde stili: yazı tipi, arka plan ve metin rengi */
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #121212;
+    color: #fff;
+    line-height: 1.6;
+}
+
+/* Üst sabit navigasyon alanının arka planı ve yerleşimi */
+header {
+    background: rgba(0, 0, 0, 0.9);
+    padding: 20px 0;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+}
+
+/* Navigasyon içindeki logo ve menü düzeni */
+.navbar {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* Logo yazısının yazı tipi ve boyutu */
+.logo {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 2rem;
+    letter-spacing: 2px;
+}
+
+/* Logo içindeki vurgu renkleri */
+.logo span {
+    color: #ff4500; /* Neon Turuncu */
+}
+
+/* Menü bağlantıları listesinin yatay gösterimi */
+.nav-links {
+    list-style: none;
+    display: flex;
+}
+
+/* Menü bağlantılarının metin stili */
+.nav-links li a {
+    color: white;
+    text-decoration: none;
+    margin: 0 20px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+/* Menü bağlantıları üzerine gelindiğinde renk değişimi */
+.nav-links li a:hover {
+    color: #ff4500;
+}
+
+/* Ana çağrı butonunun genel stili */
+.cta-btn {
+    background: #ff4500;
+    color: white;
+    padding: 10px 25px;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+/* Kahraman bölümünün arka plan resmi, ekran yüksekliği ve hizalaması */
+.hero {
+    height: 100vh;
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1350&q=80'); /* Örnek görsel */
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+/* Hero başlığı için yazı tipi ve boşluk */
+.hero-content h1 {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 5rem;
+    margin-bottom: 10px;
+}
+
+/* Genel vurgulu metin rengi */
+.highlight {
+    color: #ff4500;
+}
+
+/* Hero bölümündeki buton grubunun üst boşluğu */
+.hero-btns {
+    margin-top: 30px;
+}
+
+/* Hero bölümündeki butonların ortak stili */
+.btn-primary, .btn-secondary {
+    padding: 15px 30px;
+    text-decoration: none;
+    font-weight: bold;
+    margin: 0 10px;
+    display: inline-block;
+    border-radius: 5px;
+}
+
+/* Birincil butonun arka plan ve yazı rengi */
+.btn-primary {
+    background: #ff4500;
+    color: white;
+}
+
+/* İkincil butonun çerçeve ve yazı rengi */
+.btn-secondary {
+    border: 2px solid white;
+    color: white;
+}
+
+/* Hizmetler bölümünün dış dolgu ve genişlik ayarı */
+.services {
+    padding: 100px 20px;
+    max-width: 1200px;
+    margin: auto;
+    text-align: center;
+}
+
+/* Bölüm başlığının büyük yazı tipi ve alt çizgisi */
+.section-title {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 3rem;
+    margin-bottom: 50px;
+    border-bottom: 3px solid #ff4500;
+    display: inline-block;
+}
+
+/* Hizmet kartlarının ızgara düzeni */
+.service-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+/* Bireysel hizmet kartlarının temel kutu stili */
+.service-card {
+    background: #1e1e1e;
+    padding: 40px;
+    border-radius: 10px;
+    transition: 0.3s;
+    border-bottom: 5px solid transparent;
+}
+
+/* Hizmet kartları üzerine gelindiğinde yükselme ve alt çizgi efekti */
+.service-card:hover {
+    transform: translateY(-10px);
+    border-bottom: 5px solid #ff4500;
+}
+
+/* Hizmet kartı başlık rengini ayarlar */
+.service-card h3 {
+    margin-bottom: 15px;
+    color: #ff4500;
+}
+
+/* Mobil görünümde menüyü gizler ve hero başlığını küçültür */
+@media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hero-content h1 { font-size: 3rem; }
+}
+
+/* Sağ üst köşedeki giriş / kayıt düğmelerini yatay hizalar */
+.auth-buttons {
+    display: flex;
+    gap: 15px; /* İki buton arasındaki boşluk */
+    align-items: center;
+}
+
+/* Giriş butonunun temel rengi ve yazı stili */
+.login-btn {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.9rem;
+    transition: 0.3s;
+}
+
+/* Giriş butonu hover durumunda rengi değiştirir */
+.login-btn:hover {
+    color: #ff4500;
+}
+
+/* Kayıt butonunun dikkat çekici ana stili */
+.register-btn {
+    background: #ff4500;
+    color: white;
+    padding: 10px 20px;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    transition: 0.3s;
+    border: 2px solid #ff4500;
+}
+
+/* Kayıt butonu üzerine gelindiğinde arka planı şeffaf yapar */
+.register-btn:hover {
+    background: transparent;
+    color: #ff4500;
+}
+
+/* Mobil görünümde auth butonları için daha küçük boşluk ve boyut */
+@media (max-width: 768px) {
+    .auth-buttons {
+        gap: 8px;
+    }
+    .register-btn {
+        padding: 8px 12px;
+        font-size: 0.8rem;
+    }
+}

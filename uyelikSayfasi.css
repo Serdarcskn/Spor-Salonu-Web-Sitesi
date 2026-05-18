@@ -1,0 +1,575 @@
+/* Temel Ayarlar: tüm sayfa öğeleri için margin, padding ve kutu modelini sıfırlar */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Genel gövde stili: sayfa tipi, arka plan ve yazı rengi */
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #121212;
+    color: #fff;
+    line-height: 1.6;
+}
+
+/* Sabit üst header alanı için stil */
+header {
+    background: rgba(0, 0, 0, 0.9);
+    padding: 20px 0;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+}
+
+/* Üst navigasyon çubuğundaki öğeleri yatayda düzenler */
+.navbar {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* Sayfa logosu için yazı tipi ve boyut */
+.logo {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 2rem;
+    letter-spacing: 2px;
+}
+
+/* Logo içindeki renkli vurgu */
+.logo span {
+    color: #ff4500;
+}
+
+/* Menü listesinin satır düzeni */
+.nav-links {
+    list-style: none;
+    display: flex;
+}
+
+/* Menü bağlantılarının temel görünümü */
+.nav-links li a {
+    color: white;
+    text-decoration: none;
+    margin: 0 20px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+/* Menü bağlantıları üzerine gelindiğinde değişen renk */
+.nav-links li a:hover {
+    color: #ff4500;
+}
+
+/* Auth butonları için yatay düzen ve boşluk */
+.auth-buttons {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+/* Giriş butonunun temel yazı stili */
+.login-btn {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.9rem;
+    transition: 0.3s;
+}
+
+/* Giriş butonu hover durumda renk değiştirir */
+.login-btn:hover {
+    color: #ff4500;
+}
+
+/* Kayıt butonuna dikkat çeken arka plan ve kenarlık verir */
+.register-btn {
+    background: #ff4500;
+    color: white;
+    padding: 10px 20px;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    transition: 0.3s;
+    border: 2px solid #ff4500;
+}
+
+/* Kayıt butonu üzerine gelindiğinde ters renk effektini uygular */
+.register-btn:hover {
+    background: transparent;
+    color: #ff4500;
+}
+
+/* Kök değişkenler: dashboard genel renk ve degrade ayarları */
+:root {
+    --dashboard-bg: linear-gradient(180deg, #0b0b0b 0%, #131313 100%);
+    --dashboard-card: rgba(18, 18, 18, 0.82);
+    --dashboard-border: rgba(255, 69, 0, 0.18);
+    --dashboard-glow: rgba(255, 69, 0, 0.16);
+    --text-soft: #c5c5c5;
+}
+
+/* Dashboard sayfasının dış boşluk ve arka planı */
+.dashboard-page {
+    padding: 110px 24px 40px;
+    background: var(--dashboard-bg);
+    min-height: 100vh;
+}
+
+/* Dashboard kahraman bölümünün geniş düzeni */
+.page-hero {
+    max-width: 1200px;
+    margin: 0 auto 30px;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    align-items: center;
+}
+
+/* Kahraman bölümündeki ana metin bloğu */
+.page-hero .hero-copy {
+    flex: 1.4;
+    color: #fff;
+}
+
+/* Kahraman bölümündeki küçük başlık stili */
+.page-hero .sub-title {
+    color: #ffba75;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.9rem;
+    margin-bottom: 12px;
+}
+
+/* Kahraman bölümündeki büyük başlık stilini belirler */
+.page-hero h1 {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 3.2rem;
+    line-height: 1.05;
+    margin-bottom: 10px;
+}
+
+/* Kahraman bölümündeki paragraf metni */
+.page-hero p {
+    color: var(--text-soft);
+    max-width: 680px;
+}
+
+/* Kahraman bölümündeki aksiyon buton grubunun düzeni */
+.page-hero .hero-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* Kahraman bölümündeki bağlantı butonlarının görünümü */
+.page-hero .hero-actions a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 24px;
+    border-radius: 999px;
+    background: rgba(255, 69, 0, 0.16);
+    color: #fff;
+    text-decoration: none;
+    border: 1px solid rgba(255, 69, 0, 0.22);
+    font-weight: 700;
+    transition: background 0.3s ease;
+}
+
+/* Kahraman butonları hover durumunda arka plan koyulaşır */
+.page-hero .hero-actions a:hover {
+    background: rgba(255, 69, 0, 0.28);
+}
+
+/* Dashboard ana ızgara düzeni ve sütun boyutları */
+.dashboard-layout {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1.65fr) minmax(260px, 1fr);
+    gap: 24px;
+}
+
+/* Dashboard bölümlerinin kart görünümü */
+.dashboard-sidebar,
+.dashboard-main,
+.dashboard-right {
+    background: var(--dashboard-card);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 24px;
+    backdrop-filter: blur(18px);
+    box-shadow: 0 30px 70px rgba(0,0,0,0.35);
+}
+
+/* Yan panelin iç dolgu ayarı */
+.dashboard-sidebar {
+    padding: 28px 22px;
+}
+
+/* Yan panel başlığının stili */
+.dashboard-sidebar h3 {
+    color: #ff4500;
+    margin-bottom: 18px;
+    font-size: 1.1rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+
+/* Yan paneldeki menü listesinin düzeni */
+.dashboard-sidebar nav ul {
+    list-style: none;
+    display: grid;
+    gap: 14px;
+    padding: 0;
+}
+
+/* Yan panel menü bağlantılarının kutu stili */
+.dashboard-sidebar nav a {
+    display: block;
+    padding: 14px 18px;
+    border-radius: 18px;
+    color: #f4f4f4;
+    text-decoration: none;
+    background: rgba(255,255,255,0.04);
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+/* Menü bağlantıları hover veya aktif durumunda vurgu stili */
+.dashboard-sidebar nav a:hover,
+.dashboard-sidebar nav a.active {
+    transform: translateX(4px);
+    background: rgba(255, 69, 0, 0.18);
+}
+
+/* Yan panelin meta kutusunun iç dolgu ve arka planı */
+.dashboard-sidebar .sidebar-meta {
+    margin-top: 28px;
+    padding: 22px;
+    border-radius: 22px;
+    background: rgba(255,255,255,0.05);
+}
+
+/* Yan panel meta metninin daha hafif rengi */
+.dashboard-sidebar .sidebar-meta p {
+    color: var(--text-soft);
+    line-height: 1.8;
+    font-size: 0.95rem;
+}
+
+/* Ana içerik bölümünün iç dolgu ve ızgara düzeni */
+.dashboard-main {
+    padding: 24px;
+    display: grid;
+    gap: 24px;
+}
+
+/* Özet kartlarının sütun düzeni */
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+/* Cam görünümlü kartların arka plan ve kenarlık stili */
+.glass-card {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 24px;
+    padding: 24px;
+    color: #fff;
+}
+
+/* Cam kart başlıklarının rengi ve yazı tipi */
+.glass-card h4 {
+    margin-bottom: 14px;
+    font-size: 1rem;
+    color: #ffba75;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+/* Cam kart metninin satır yüksekliği */
+.glass-card p {
+    margin-bottom: 0.75rem;
+    color: var(--text-soft);
+    line-height: 1.7;
+}
+
+/* İlerleme etiketlerinin satır içi düzeni */
+.progress-label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+}
+
+/* İlerleme çubuğunun arka plan ve köşe yuvarlaması */
+.progress-bar {
+    width: 100%;
+    height: 12px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.08);
+    overflow: hidden;
+}
+
+/* İlerleme çubuğunun dolgu rengi */
+.progress-bar span {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #ff4500, #ff9a36);
+}
+
+/* Çeşitli kart türleri için ortak ızgara düzeni */
+.workout-card,
+.nutrition-card,
+.schedule-card,
+.profile-card {
+    display: grid;
+    gap: 18px;
+}
+
+/* Kart başlıkları için esnek satır düzeni */
+.card-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+/* Kart başlığı metninin boyutu */
+.card-heading h3 {
+    margin: 0;
+    font-size: 1.35rem;
+}
+
+/* Kart küçük metninin renk ayarı */
+.card-heading small {
+    color: var(--text-soft);
+}
+
+/* Plan listesinin ızgara düzeni */
+.plan-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 16px;
+}
+
+/* Bireysel plan kartlarının arka planı ve kenarları */
+.plan-item {
+    padding: 18px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+}
+
+/* Plan kartı başlıklarının stili */
+.plan-item h5 {
+    margin: 0 0 8px;
+    font-size: 1rem;
+}
+
+/* Plan kartı alt metninin renk ve boyutu */
+.plan-item span {
+    color: var(--text-soft);
+    font-size: 0.92rem;
+}
+
+/* Egzersiz meta satırında esnek düzen */
+.plan-item .exercise-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+}
+
+/* Plan kartı içerisindeki girdi alanları */
+.plan-item input {
+    width: 100%;
+    max-width: 140px;
+    padding: 11px 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.12);
+    background: rgba(255,255,255,0.06);
+    color: #fff;
+    font-size: 0.95rem;
+}
+
+/* Beslenme ve metrik ızgaralarının düzeni */
+.nutrition-grid,
+.stats-grid {
+    display: grid;
+    gap: 18px;
+}
+
+/* Beslenme bölümünde iki sütun düzeni */
+.nutrition-grid {
+    grid-template-columns: 1fr 1fr;
+}
+
+/* Beslenme listesinin satır stili */
+.nutrition-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 10px;
+}
+
+/* Beslenme listesi öğelerinin iç hizalaması */
+.nutrition-list li {
+    display: flex;
+    justify-content: space-between;
+    color: var(--text-soft);
+    font-size: 0.95rem;
+}
+
+/* Güçlü metin rengini beyaz yapar */
+.nutrition-list li strong {
+    color: #fff;
+}
+
+/* Metrik kutularının yatay düzeni */
+.metric-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+/* Her bir metrik kutusunun stili */
+.metric-box {
+    flex: 1;
+    padding: 18px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+}
+
+/* Metrik kutusu başlıklarının rengini ayarlar */
+.metric-box h5 {
+    margin: 0 0 8px;
+    font-size: 0.98rem;
+    color: #ffba75;
+}
+
+/* Metrik kutusu değeri metninin stili */
+.metric-box p {
+    margin: 0;
+    color: #fff;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+/* Kilo grafiği kutusunun görünümü */
+.weight-graph {
+    height: 170px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, rgba(255,69,0,0.14), rgba(255,255,255,0.04));
+    display: grid;
+    place-items: center;
+    color: var(--text-soft);
+}
+
+/* Kilo grafiği içindeki yazı boyutu */
+.weight-graph span {
+    font-size: 0.95rem;
+}
+
+/* Devam listesi öğelerinin satır düzeni */
+.attendance-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 12px;
+}
+
+/* Devam listesi satırlarının temel görünümü */
+.attendance-list li {
+    display: flex;
+    justify-content: space-between;
+    color: var(--text-soft);
+}
+
+/* Devam listesindeki güçlü metin rengini ayarlar */
+.attendance-list strong {
+    color: #fff;
+}
+
+/* QR kod placeholder alanının kutu stili */
+.qr-placeholder {
+    width: 100%;
+    height: 170px;
+    border-radius: 22px;
+    display: grid;
+    place-items: center;
+    background: rgba(255,255,255,0.06);
+    border: 1px dashed rgba(255,255,255,0.18);
+    color: var(--text-soft);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+}
+
+/* Sağ sütun alanının iç boşluğu */
+.dashboard-right {
+    padding: 24px;
+    display: grid;
+    gap: 20px;
+}
+
+/* Küçük sağ sütun kartlarının stili */
+.dashboard-right .small-card {
+    padding: 22px;
+    border-radius: 24px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+}
+
+/* Küçük kart başlıklarının stili */
+.dashboard-right .small-card h4 {
+    margin: 0 0 12px;
+    font-size: 1rem;
+    color: #ffba75;
+}
+
+/* Küçük kart metninin rengi */
+.dashboard-right .small-card p {
+    margin: 0;
+    color: var(--text-soft);
+}
+
+/* 1080px altındaki geniş ekran uyumluluğu */
+@media (max-width: 1080px) {
+    .dashboard-layout {
+        grid-template-columns: 1fr;
+    }
+    .page-hero {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .summary-grid {
+        grid-template-columns: 1fr;
+    }
+    .nutrition-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* 768px altındaki mobil uyumluluk ayarları */
+@media (max-width: 768px) {
+    .nav-links { display: none; }
+    .page-hero h1 { font-size: 2.4rem; }
+    .dashboard-page { padding-top: 90px; }
+    .dashboard-sidebar { padding: 20px; }
+    .dashboard-main, .dashboard-right { padding: 20px; }
+    .auth-buttons { gap: 8px; }
+    .register-btn { padding: 8px 12px; font-size: 0.8rem; }
+}

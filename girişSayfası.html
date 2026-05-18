@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Çorum Gym | Giriş Yap</title>
+    <link rel="stylesheet" href="anasayfa2.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Sayfa arka planını koyu renk yapar */
+        body {
+            background: #121212;
+        }
+
+        /* Login sayfasının tam ekran yüksekliği ve ortalanmış düzeni */
+        .login-page {
+            min-height: 100vh;
+            padding: 140px 20px 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Login kartının arka planı, kenarları ve gölgesi */
+        .login-card {
+            width: 100%;
+            max-width: 420px;
+            background: #181818;
+            border: 1px solid rgba(255, 69, 0, 0.25);
+            border-radius: 18px;
+            padding: 2rem;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Giriş kartı başlığının vurgu rengi ve ortalama */
+        .login-card h2 {
+            margin: 0 0 1.5rem;
+            color: #ff4500;
+            text-align: center;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-family: 'Bebas Neue', cursive;
+        }
+
+        /* Giriş kartı etiketlerinin blok düzeni */
+        .login-card label {
+            display: block;
+            margin-bottom: 8px;
+            color: #ffb38a;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Giriş kartı input alanlarının genişliği ve dolgu değerleri */
+        .login-card input {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 10px;
+            border: 1px solid #333;
+            background: #fff;
+            color: #111;
+            font-size: 16px;
+            margin-bottom: 18px;
+            font-weight: 600;
+        }
+
+        /* Giriş inputları odaklandığında kenarlığın ve gölgenin değişmesi */
+        .login-card input:focus {
+            outline: none;
+            border-color: #ff4500;
+            box-shadow: 0 0 10px rgba(255, 69, 0, 0.25);
+        }
+
+        /* Login butonunun tam genişlikte görünümü */
+        .login-card button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background: #ff4500;
+            color: #121212;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(255, 69, 0, 0.3);
+        }
+
+        /* Login butonu üzerine gelindiğinde arka plan renginin koyulaşması */
+        .login-card button:hover {
+            background: #e03f00;
+        }
+
+        /* Yardım bağlantılarının satır içi düzeni */
+        .login-help {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 18px;
+            flex-wrap: wrap;
+        }
+
+        /* Yardım bağlantılarının renk stili */
+        .login-help a {
+            color: #ff4500;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        /* Yardım bağlantıları hover durumunda alt çizgi ekler */
+        .login-help a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">ÇORUM <span>GYM</span></div>
+            <ul class="nav-links">
+                <li><a href="anasayfa2.html#hero">Ana Sayfa</a></li>
+                <li><a href="anasayfa2.html#services">Programlar</a></li>
+                <li><a href="anasayfa2.html#trainers">Eğitmenler</a></li>
+                <li><a href="anasayfa2.html#contact">İletişim</a></li>
+            </ul>
+            <div class="auth-buttons">
+                <a href="girişSayfası.html" class="login-btn">Giriş Yap</a>
+                <a href="kayıtSayfası.html" class="register-btn">Hemen Kaydol</a>
+            </div>
+        </nav>
+    </header>
+
+    <div class="login-page">
+        <div class="login-card">
+            <h2>Üye Girişi</h2>
+            <form id="loginForm" action="#" method="POST">
+                <label for="email">E-posta</label>
+                <input type="email" id="email" name="email" placeholder="ornek@mail.com" required>
+
+                <label for="password">Şifre</label>
+                <input type="password" id="password" name="password" placeholder="Şifrenizi girin" required>
+
+                <button type="submit">Giriş Yap</button>
+
+                <div class="login-help">
+                    <a href="kayıtSayfası.html">Hemen Kaydol</a>
+                    <a href="anasayfa2.html">Ana Sayfaya Dön</a>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const email = document.getElementById('email').value;
+            const name = email.split('@')[0] || 'Üye';
+            localStorage.setItem('dashboardName', name.charAt(0).toUpperCase() + name.slice(1));
+            window.location.href = 'uyelikSayfasi.html';
+        });
+    </script>
+</body>
+</html>

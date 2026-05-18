@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spor Salonu Üyelik Formu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Kök CSS değişkenleri: sayfa genel renkleri ve arka plan renkleri */
+        :root {
+            --primary-color: #ff4500;
+            --secondary-color: #121212;
+            --card-bg: #181818;
+            --text-light: #f4f4f4;
+            --text-dark: #111;
+        }
+
+        /* Sayfa gövdesi: tüm içeriği ortalar, arka plan koyu yapar ve yazı rengini ayarlar */
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--secondary-color);
+            color: var(--text-light);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background: var(--secondary-color);
+        }
+
+        /* Form konteynerinin arka planı, kenar yuvarlatması ve maksimum genişliği */
+        .container {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 69, 0, 0.25);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5);
+            width: 100%;
+            max-width: 500px;
+        }
+
+        /* Başlık metninin ortalanması ve vurgu rengi */
+        h2 {
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Form alanları arasındaki dikey boşluk */
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        /* Form etiketlerinin blok gösterimi ve renkleri */
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 700;
+            color: #ffb38a;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Metin alanları ve seçim kutuları için ortak görünüm */
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        input[type="number"],
+        select {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #333;
+            background-color: #fff;
+            color: var(--text-dark);
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        /* Placeholder metni ve seçim kutusunun renk ayarı */
+        input::placeholder,
+        select {
+            color: #666;
+        }
+
+        /* Odaklanan input ve select alanlarının vurgulanması */
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 10px rgba(255, 69, 0, 0.25);
+        }
+
+        /* Radyo düğmelerinin yatay düzeni */
+        .radio-group {
+            display: flex;
+            gap: 20px;
+            padding: 10px 0;
+        }
+
+        /* Her bir radyo seçeneği için satır içi düzen */
+        .radio-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Radyo seçeneklerinin etiket renkleri */
+        .radio-item label {
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        /* Form gönderme butonunun görünümü */
+        button {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--primary-color);
+            color: var(--text-dark);
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            margin-top: 10px;
+            box-shadow: 0 8px 20px rgba(255, 69, 0, 0.3);
+        }
+
+        /* Form gönderme butonuna hover efekti */
+        button:hover {
+            background-color: #e03f00;
+        }
+
+        /* Ana sayfaya dönme bağlantılarının ortalanması */
+        .back-home {
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        /* Geri dönüş bağlantılarının renk ve yazı stili */
+        .back-home a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        /* Geri dönüş bağlantılarının hover alt çizgisi */
+        .back-home a:hover {
+            text-decoration: underline;
+        }
+
+        /* Sayfa altındaki küçük metin stili */
+        .footer-text {
+            text-align: center;
+            font-size: 12px;
+            color: #999;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Üyelik Formu</h2>
+    <form action="/kaydet" method="POST">
+        
+        <div class="form-group">
+            <label for="fullname">Ad Soyad</label>
+            <input type="text" id="fullname" name="fullname" placeholder="Örn: Serdar Çoşkun" required>
+        </div>
+
+        <div class="form-group">
+            <label for="email">E-posta</label>
+            <input type="email" id="email" name="email" placeholder="ornek@mail.com" required>
+        </div>
+
+        <div class="form-group">
+            <label for="password">Şifre</label>
+            <input type="password" id="password" name="password" placeholder="Şifrenizi girin" required>
+        </div>
+
+        <div class="form-group">
+            <label for="password_confirm">Şifrenizi tekrar giriniz</label>
+            <input type="password" id="password_confirm" name="password_confirm" placeholder="Şifrenizi tekrar girin" required>
+        </div>
+
+        <div class="form-group">
+            <label for="tc_no">TC Kimlik No</label>
+            <input type="text" id="tc_no" name="tc_no" pattern="\d{11}" maxlength="11" placeholder="11 haneli TC numaranız" required title="Lütfen 11 haneli TC numaranızı girin">
+        </div>
+
+        <div class="form-group">
+            <label for="branch">İstediğiniz Branş</label>
+            <select id="branch" name="branch" required>
+                <option value="" disabled selected>Seçiniz...</option>
+                <option value="fitness">Fitness / Vücut Geliştirme</option>
+                <option value="pilates">Pilates / Yoga</option>
+                <option value="crossfit">CrossFit</option>
+                <option value="swimming">Yüzme</option>
+                <option value="boxing">Boks / Kick Boks</option>
+                <option value="karete">Karete</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Cinsiyet</label>
+            <div class="radio-group">
+                <div class="radio-item">
+                    <input type="radio" id="erkek" name="gender" value="erkek" required>
+                    <label for="erkek">Erkek</label>
+                </div>
+                <div class="radio-item">
+                    <input type="radio" id="kadin" name="gender" value="kadin">
+                    <label for="kadin">Kadın</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="membership_type">Üyelik Tipi</label>
+            <select id="membership_type" name="membership_type" required>
+                <option value="" disabled selected>Üyelik Tipi Seçiniz</option>
+                <option value="1_ay">Aylık (Standart)</option>
+                <option value="3_ay">3 Aylık (Avantajlı)</option>
+                <option value="6_ay">6 Aylık (Yarı Yıllık)</option>
+                <option value="12_ay">Yıllık (Full Paket)</option>
+            </select>
+        </div>
+
+        <button type="submit">KAYDI TAMAMLA</button>
+        <div class="back-home">
+            <p><a href="anasayfa2.html">Ana Sayfaya Dön</a></p>
+            <p><a href="girişSayfası.html">Zaten üye misiniz? Giriş Yap</a></p>
+        </div>
+    </form>
+</div>
+<script>
+    document.querySelector('form').addEventListener('submit', function(event) {
+        event.preventDefault();
+        alert('Kayıtınız tamamlanmıştır');
+        window.location.href = 'girişSayfası.html';
+    });
+</script>
+</body>
+</html>
